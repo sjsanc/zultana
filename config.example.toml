@@ -1,0 +1,34 @@
+content_dir = "content"
+output_dir = "dist"
+static_dir = "static"
+template_dir = "templates"
+
+title = "my site"
+url = "https://example.com"
+author = "Name"
+
+[[pages]]
+src = "pages/index.html"
+out = "index.html"
+path = "index.html"
+
+[[pages]]
+src = "pages/about.html"
+out = "about.html"
+path = "about.html"
+
+[[pages]]                                                               
+src = "pages/writing.html"                                              
+out = "writing.html"                                                    
+path = "writing.html"                                                   
+list = true
+
+[hooks]
+after_build = ["tailwindcss -i static/css/index.css -o dist/index.css"]
+
+[deploy]
+method = "rsync"
+target = "user@host:/var/www/site"
+
+[server]
+port = 8080
